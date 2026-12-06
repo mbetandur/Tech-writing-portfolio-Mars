@@ -25,3 +25,5 @@ nav:
   - Home: index.md
   - Troubleshooting Guide: troubleshooting-windows-network.md
   - API Quickstart Guide: api-quickstart-guide.md 
+  - Consent Compliance Guide: ad-consent-compliance-guide.md
+  

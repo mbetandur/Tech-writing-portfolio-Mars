@@ -17,6 +17,11 @@ I translate complex technical systems, network diagnostics, and API workflows in
 * **Focus:** Bearer token authentication, `POST` and `GET` endpoint specifications, JSON request/response payloads, and HTTP status error handling.
 * **Format:** Developer quickstart and API reference guide.
 
+### 3. [Implementation Guide: Configure GDPR and CCPA Consent Signals for Ad Monetization](ad-consent-compliance-guide.md)
+* **Audience:** Digital publishers, ad operations managers, and compliance administrators
+* **Focus:** Translating regulatory requirements (IAB TCF v2.2 for GDPR and GPP/US Privacy for CCPA/CPRA) into regional CMP rulesets, asynchronous ad-tag blocking, and DevTools signal verification.
+* **Format:** Technical compliance implementation guide with JavaScript snippets and an error-resolution matrix.
+
 ---
 
 ## Background & Technical Toolkit
