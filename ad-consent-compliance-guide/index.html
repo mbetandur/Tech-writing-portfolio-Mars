@@ -1,0 +1,797 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="End-User Troubleshooting, Policy Guides, and Developer Documentation">
+      
+      
+      
+      
+        <link rel="prev" href="../api-quickstart-guide/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Consent Compliance Guide - Marcela Betancur | Technical Writing Portfolio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#implementation-guide-configure-gdpr-and-ccpa-consent-signals-for-ad-monetization" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Marcela Betancur | Technical Writing Portfolio" class="md-header__button md-logo" aria-label="Marcela Betancur | Technical Writing Portfolio" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Marcela Betancur | Technical Writing Portfolio
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Consent Compliance Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting-windows-network/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api-quickstart-guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Quickstart Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Consent Compliance Guide
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Marcela Betancur | Technical Writing Portfolio" class="md-nav__button md-logo" aria-label="Marcela Betancur | Technical Writing Portfolio" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Marcela Betancur | Technical Writing Portfolio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting-windows-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-quickstart-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Quickstart Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consent Compliance Guide
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consent Compliance Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-configure-regional-consent-rules-in-your-cmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Configure Regional Consent Rules in Your CMP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-enforce-consent-timing-before-ad-tag-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Enforce Consent Timing Before Ad Tag Execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-verify-consent-strings-in-browser-developer-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Verify Consent Strings in Browser Developer Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting-common-consent-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting Common Consent Errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-configure-regional-consent-rules-in-your-cmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Configure Regional Consent Rules in Your CMP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-enforce-consent-timing-before-ad-tag-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Enforce Consent Timing Before Ad Tag Execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-verify-consent-strings-in-browser-developer-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Verify Consent Strings in Browser Developer Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting-common-consent-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting Common Consent Errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="implementation-guide-configure-gdpr-and-ccpa-consent-signals-for-ad-monetization">Implementation Guide: Configure GDPR and CCPA Consent Signals for Ad Monetization</h1>
+<p><strong>Portfolio Context:</strong> Written for digital publishers, ad operations managers, and compliance administrators integrating a Consent Management Platform (CMP) with programmatic ad tags. Demonstrates translation of regulatory requirements (GDPR and CCPA/CPRA) into step-by-step configuration, signal verification, and fallback troubleshooting.</p>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>Before serving personalized advertisements to users in the European Economic Area (EEA), the UK, or California, publishers must collect and transmit valid user consent signals to downstream ad partners. Failure to pass properly formatted consent strings results in ad serving restrictions, revenue loss, or regulatory non-compliance.</p>
+<p>This guide covers configuring <strong>IAB Transparency and Consent Framework (TCF v2.2)</strong> strings for GDPR and <strong>Global Privacy Platform (GPP) / US Privacy</strong> strings for CCPA/CPRA.</p>
+<hr />
+<h2 id="prerequisites">Prerequisites</h2>
+<p>Before enabling consent enforcement on your production site, verify that:</p>
+<ol>
+<li>You have <strong>Administrator</strong> access to your Consent Management Platform (CMP) and Ad Manager account.</li>
+<li>Your CMP is certified under the <strong>IAB TCF v2.2</strong> framework.</li>
+<li>Your privacy policy page is live and includes an accessible <strong>Privacy &amp; Cookie Settings</strong> link in the site footer.</li>
+</ol>
+<hr />
+<h2 id="step-1-configure-regional-consent-rules-in-your-cmp">Step 1: Configure Regional Consent Rules in Your CMP</h2>
+<p>Create separate consent rulesets so visitors only see the prompt required by their jurisdiction.</p>
+<ol>
+<li>In your CMP dashboard, navigate to <strong>Consent Rules → Create Ruleset</strong>.</li>
+<li>Configure the <strong>EEA &amp; UK (GDPR)</strong> rule:</li>
+<li><strong>Target Regions:</strong> European Economic Area (EEA), United Kingdom, and Switzerland.</li>
+<li><strong>Consent Model:</strong> Explicit Opt-In (all non-essential cookies and personalized ad purposes disabled by default until the user clicks <strong>Accept</strong>).</li>
+<li><strong>Required Purposes:</strong> Enable <strong>Purpose 1</strong> (Store and/or access information on a device) and <strong>Purposes 3–4</strong> (Create and use a personalized ads profile).</li>
+<li>Configure the <strong>California (CCPA / CPRA)</strong> rule:</li>
+<li><strong>Target Region:</strong> United States — California.</li>
+<li><strong>Consent Model:</strong> Opt-Out (display a persistent <strong>Do Not Sell or Share My Personal Information</strong> link in the footer).</li>
+<li><strong>Signal Standard:</strong> Enable <strong>IAB GPP (US National / California)</strong> and legacy <code>us_privacy</code> string support.</li>
+<li>Click <strong>Publish Ruleset</strong> to push the configuration to your CMP tag.</li>
+</ol>
+<hr />
+<h2 id="step-2-enforce-consent-timing-before-ad-tag-execution">Step 2: Enforce Consent Timing Before Ad Tag Execution</h2>
+<p>Ad requests must wait until the CMP resolves the user's consent state; otherwise, ad servers default to non-personalized ads or drop the bid request.</p>
+<ol>
+<li>Place your CMP script in the <code>&lt;head&gt;</code> of your HTML document <strong>above</strong> your ad server library (such as Google Publisher Tag).</li>
+<li>Enable <strong>Asynchronous Consent Blocking</strong> in your ad tag configuration so <code>googletag.display()</code> waits for the <code>__tcfapi</code> callback:<pre><code>window.__tcfapi('addEventListener', 2, function(tcData, success) {
+  if (success &amp;&amp; (tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete')) {
+    // Consent signal is ready; initialize ad requests
+    googletag.cmd.push(function() {
+      googletag.pubads().refresh();
+    });
+  }
+});
+</code></pre>
+</li>
+</ol>
+<hr />
+<h2 id="step-3-verify-consent-strings-in-browser-developer-tools">Step 3: Verify Consent Strings in Browser Developer Tools</h2>
+<p>Confirm that valid consent strings are generated and attached to outgoing ad requests.</p>
+<ol>
+<li>Open your website in an incognito/private browser window (use a VPN set to an EEA country or California to test each ruleset).</li>
+<li>Interact with the consent banner (<strong>Accept All</strong> or <strong>Reject All</strong>).</li>
+<li>Open <strong>Chrome DevTools</strong> (<code>Cmd + Option + I</code> on macOS or <code>Ctrl + Shift + I</code> on Windows) and select the <strong>Console</strong> tab.</li>
+<li>
+<p>Run the following command to inspect the live TCF v2.2 string:</p>
+<pre><code>__tcfapi('getTCData', 2, (data, success) =&gt; console.log(success, data.tcString));
+</code></pre>
+</li>
+<li>
+<p>Review the output:</p>
+</li>
+<li><strong>Expected result:</strong> <code>true</code> followed by a base64-encoded string (for example, <code>CPz9a8APz9a8AAHABBENB...</code>).</li>
+<li><strong>If <code>tcString</code> is <code>undefined</code> or <code>false</code>:</strong> The CMP script loaded after the ad tag, or the regional rule did not match your test IP location.</li>
+</ol>
+<hr />
+<h2 id="troubleshooting-common-consent-errors">Troubleshooting Common Consent Errors</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Error Code / Symptom</th>
+<th style="text-align: left;">Root Cause</th>
+<th style="text-align: left;">Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Error 1.1: No CMP Detected</strong></td>
+<td style="text-align: left;">Ad requests fired before <code>__tcfapi</code> initialized on the page.</td>
+<td style="text-align: left;">Move the CMP <code>&lt;script&gt;</code> tag to the top of <code>&lt;head&gt;</code> and verify no script blocker or tag manager delay is deferring it.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Error 2.1a: Missing Purpose 1 Consent</strong></td>
+<td style="text-align: left;">User declined Purpose 1, or the CMP failed to record vendor consent.</td>
+<td style="text-align: left;">Confirm your ad server's Global Vendor List (GVL) ID is selected in your CMP vendor list, and configure fallback Limited Ads for opted-out users.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Error 3.3: Expired TC String</strong></td>
+<td style="text-align: left;">Stored consent cookie is older than 13 months (390 days).</td>
+<td style="text-align: left;">Configure your CMP to automatically re-prompt returning visitors whose consent timestamp exceeds 365 days.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>High Unfilled Ad Impressions in California</strong></td>
+<td style="text-align: left;">Footer opt-out link is missing or fails to update the GPP string.</td>
+<td style="text-align: left;">Verify the footer link triggers <code>__gpp('ping', ...)</code> and updates the opt-out flag from <code>N</code> to <code>Y</code> upon user selection.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
