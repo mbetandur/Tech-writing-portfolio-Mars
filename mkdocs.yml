@@ -1,0 +1,26 @@
+site_name: Marcela Betancur | Technical Writing Portfolio
+site_description: End-User Troubleshooting, Policy Guides, and Developer Documentation
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Troubleshooting Guide: troubleshooting-windows-network.md
